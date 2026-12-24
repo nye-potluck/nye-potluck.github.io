@@ -1,7 +1,7 @@
 // Backend for the New Year's Eve RSVP site. Stores RSVPs in a Google Sheet
 // and returns the potluck list to the site.
 var HEADERS = ['Timestamp', 'Name', 'Party size', 'Bringing', 'Dish', 'Coming Dec 31'];
-var CATEGORIES = ['Main dish', 'Rice/Roti', 'Dessert', 'Snack', 'Tea', 'Nothing'];
+var CATEGORIES = ['Main dish', 'Rice/Roti', 'Dessert', 'Snack', 'Tea', 'Drinks', 'Disposable utensils', 'Nothing'];
 var ATTENDANCE = ['Yes', 'No', 'Maybe'];
 
 // Run once from the editor to create the sheet and grant access.
