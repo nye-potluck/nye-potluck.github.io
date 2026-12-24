@@ -203,6 +203,7 @@
             <label class="chip"><input type="radio" name="category" value="Dessert"><span>Dessert</span></label>
             <label class="chip"><input type="radio" name="category" value="Snack"><span>Snack</span></label>
             <label class="chip"><input type="radio" name="category" value="Tea"><span>Tea</span></label>
+            <label class="chip"><input type="radio" name="category" value="Nothing"><span>Nothing this time</span></label>
           </div>
           <div class="dish" id="dishWrap">
             <input type="text" id="dish" name="dish" maxlength="120" placeholder="Which dish? (e.g., chole, jeera rice, gulab jamun, chai)">
@@ -261,8 +262,9 @@
 
   form.querySelectorAll('input[name="category"]').forEach(r => {
     r.addEventListener("change", () => {
-      dishWrap.classList.add("show");
-      dishInput.focus();
+      const bringing = r.value !== "Nothing";
+      dishWrap.classList.toggle("show", bringing);
+      if (bringing) dishInput.focus();
     });
   });
 
@@ -277,16 +279,17 @@
     const data = {
       name: form.name.value.trim(),
       size: parseInt(sizeInput.value, 10),
-      category: (form.querySelector('input[name="category"]:checked') || {}).value || "Nothing",
+      category: (form.querySelector('input[name="category"]:checked') || {}).value || "",
       dish: dishInput.value.trim(),
       coming: (form.querySelector('input[name="coming"]:checked') || {}).value || ""
     };
     if (!data.name) return showError("Add your name.");
     if (!(data.size >= 1 && data.size <= 30)) return showError("Enter how many people are coming (1 to 30).");
     if (!data.coming) return showError("Let us know if you can make it on the 31st.");
-    if (data.coming !== "No" && data.category === "Nothing") return showError("Pick what you're bringing.");
+    if (data.coming !== "No" && !data.category) return showError("Pick what you're bringing, or \"Nothing this time\".");
+    if (data.coming === "No" || !data.category) data.category = "Nothing";
     if (data.category !== "Nothing" && !data.dish) return showError("Write down which dish you're bringing.");
-    if (data.coming === "No") { data.category = "Nothing"; data.dish = ""; }
+    if (data.category === "Nothing") data.dish = "";
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending\u2026";
