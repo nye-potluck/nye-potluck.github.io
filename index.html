@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>New Year's Eve Party RSVP</title>
-<meta name="description" content="RSVP for our New Year's Eve party on December 31st.">
-<meta property="og:title" content="Naya Saal Mubarak! New Year's Eve RSVP">
-<meta property="og:description" content="Join us on December 31st to ring in 2027. Please RSVP and let us know what you're bringing.">
+<title>New Year's Eve Potluck RSVP</title>
+<meta name="description" content="New Year's Eve potluck, December 31 at 8:00 pm, First Lutheran Church (behind Goodwill).">
+<meta property="og:title" content="New Year's Eve Potluck RSVP">
+<meta property="og:description" content="December 31 at 8:00 pm, First Lutheran Church (behind Goodwill). RSVP and let us know what you're bringing.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 6c6 10 6 18 0 26-6-8-6-16 0-26z' fill='%23f2a51a'/%3E%3Cpath d='M8 38h48c-2 12-12 20-24 20S10 50 8 38z' fill='%23b5452c'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,6 +72,7 @@
     font-weight: 500; font-size: 15px; color: var(--maroon-dark);
   }
   .diya { width: 18px; height: 18px; }
+  .place { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
 
   .grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px; align-items: start; }
   @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
@@ -88,7 +89,7 @@
   h2 { font-family: "Playfair Display", Georgia, serif; font-size: 24px; margin: 0 0 4px; color: var(--ink); }
   .card-sub { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
 
-  .q { margin-bottom: 24px; border: 0; padding: 0; min-width: 0; }
+  .q { margin: 0 0 24px; border: 0; padding: 0; min-width: 0; }
   .q > label, .q > legend {
     display: block; font-weight: 600; font-size: 15px; margin-bottom: 10px; padding: 0;
   }
@@ -166,28 +167,27 @@
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">New Year's Eve party</div>
-    <h1>Naya Saal Mubarak!</h1>
-    <p class="sub">Join us to ring in 2027. Please RSVP below and let us know what you're bringing.</p>
+    <h1>Happy New Year!</h1>
+    <p class="sub">Come ring in 2027 with us. It's a potluck, so let us know what you're bringing.</p>
     <div class="date-pill">
       <svg class="diya" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4c7 11 7 20 0 28-7-8-7-17 0-28z" fill="#f2a51a"/><path d="M32 16c3 5 3 10 0 14-3-4-3-9 0-14z" fill="#fff3c4"/><path d="M6 36h52c-2 13-13 22-26 22S8 49 6 36z" fill="#b5452c"/></svg>
-      Thursday, December 31st
+      Thursday, December 31 &middot; 8:00 pm
     </div>
+    <p class="place">First Lutheran Church (behind Goodwill)</p>
   </header>
 
   <div class="grid">
     <main class="card">
       <form id="rsvp" novalidate>
         <h2>RSVP</h2>
-        <p class="card-sub">It takes less than a minute.</p>
 
         <div class="q">
-          <label for="name"><span class="num">1</span>Your name</label>
+          <label for="name">Name</label>
           <input type="text" id="name" name="name" autocomplete="name" maxlength="80" placeholder="First and last name" required>
         </div>
 
         <div class="q">
-          <label for="size"><span class="num">2</span>How many people are you RSVPing for? <span class="hint">(including you)</span></label>
+          <label for="size">How many people? <span class="hint">(including you)</span></label>
           <div class="stepper">
             <button type="button" data-step="-1" aria-label="Fewer people">&minus;</button>
             <input type="number" id="size" name="size" min="1" max="30" value="1" inputmode="numeric" required>
@@ -196,25 +196,25 @@
         </div>
 
         <fieldset class="q">
-          <legend><span class="num">3</span>Would you like to bring something?</legend>
+          <legend>What are you bringing?</legend>
           <div class="chips">
             <label class="chip"><input type="radio" name="category" value="Main dish"><span>Main dish</span></label>
+            <label class="chip"><input type="radio" name="category" value="Rice/Roti"><span>Rice/Roti</span></label>
             <label class="chip"><input type="radio" name="category" value="Dessert"><span>Dessert</span></label>
             <label class="chip"><input type="radio" name="category" value="Snack"><span>Snack</span></label>
-            <label class="chip"><input type="radio" name="category" value="Salad"><span>Salad</span></label>
-            <label class="chip"><input type="radio" name="category" value="Nothing"><span>Not this time</span></label>
+            <label class="chip"><input type="radio" name="category" value="Tea"><span>Tea</span></label>
           </div>
           <div class="dish" id="dishWrap">
-            <input type="text" id="dish" name="dish" maxlength="120" placeholder="What are you bringing? (e.g., chole, gulab jamun, samosas)">
+            <input type="text" id="dish" name="dish" maxlength="120" placeholder="Which dish? (e.g., chole, jeera rice, gulab jamun, chai)">
           </div>
         </fieldset>
 
         <fieldset class="q">
-          <legend><span class="num">4</span>Can you make it on December 31st?</legend>
+          <legend>Can you make it on December 31?</legend>
           <div class="chips">
-            <label class="chip"><input type="radio" name="coming" value="Yes" required><span>Yes, I'll be there</span></label>
+            <label class="chip"><input type="radio" name="coming" value="Yes" required><span>Yes</span></label>
             <label class="chip"><input type="radio" name="coming" value="Maybe"><span>Maybe</span></label>
-            <label class="chip"><input type="radio" name="coming" value="No"><span>Sorry, can't make it</span></label>
+            <label class="chip"><input type="radio" name="coming" value="No"><span>No</span></label>
           </div>
         </fieldset>
 
@@ -225,14 +225,14 @@
       <div class="thanks" id="thanks" aria-live="polite">
         <h2 id="thanksTitle">Thank you!</h2>
         <p id="thanksText">Your RSVP is in.</p>
-        <button class="link-btn" type="button" id="again">Submit another RSVP</button>
+        <button class="link-btn" type="button" id="again">RSVP for someone else</button>
       </div>
     </main>
 
     <aside class="card" aria-labelledby="potluckTitle">
-      <h2 id="potluckTitle">What people are bringing</h2>
-      <p class="card-sub">Check the list so we get a good mix.</p>
-      <div class="guests" id="guests" hidden><strong id="guestCount">0</strong><span id="guestLabel">guests coming so far</span></div>
+      <h2 id="potluckTitle">Who's bringing what</h2>
+      <p class="card-sub">Take a look before you pick, so we don't end up with five desserts.</p>
+      <div class="guests" id="guests" hidden><strong id="guestCount">0</strong><span id="guestLabel">people coming so far</span></div>
       <div id="potluck"><p class="loading">Loading the list&hellip;</p></div>
     </aside>
   </div>
@@ -243,7 +243,7 @@
 <script>
   // Google Apps Script web app that stores RSVPs in a Google Sheet.
   const API_URL = "https://script.google.com/macros/s/AKfycbxTl6eRidwFTWAVRZFTKpeqJ8w1C6hfA9DVC7kpMGqvc38LSMB_Srv_pKbJuB6cBiKs/exec";
-  const CATEGORIES = ["Main dish", "Dessert", "Snack", "Salad"];
+  const CATEGORIES = ["Main dish", "Rice/Roti", "Dessert", "Snack", "Tea"];
 
   const form = document.getElementById("rsvp");
   const sizeInput = document.getElementById("size");
@@ -261,9 +261,8 @@
 
   form.querySelectorAll('input[name="category"]').forEach(r => {
     r.addEventListener("change", () => {
-      const bringing = r.checked && r.value !== "Nothing";
-      dishWrap.classList.toggle("show", bringing);
-      if (bringing) dishInput.focus();
+      dishWrap.classList.add("show");
+      dishInput.focus();
     });
   });
 
@@ -282,11 +281,12 @@
       dish: dishInput.value.trim(),
       coming: (form.querySelector('input[name="coming"]:checked') || {}).value || ""
     };
-    if (!data.name) return showError("Please enter your name.");
-    if (!(data.size >= 1 && data.size <= 30)) return showError("Please enter how many people (1 to 30).");
-    if (data.category !== "Nothing" && !data.dish) return showError("Please write down what you're bringing.");
-    if (!data.coming) return showError("Please let us know if you can make it on December 31st.");
-    if (data.category === "Nothing") data.dish = "";
+    if (!data.name) return showError("Add your name.");
+    if (!(data.size >= 1 && data.size <= 30)) return showError("Enter how many people are coming (1 to 30).");
+    if (!data.coming) return showError("Let us know if you can make it on the 31st.");
+    if (data.coming !== "No" && data.category === "Nothing") return showError("Pick what you're bringing.");
+    if (data.category !== "Nothing" && !data.dish) return showError("Write down which dish you're bringing.");
+    if (data.coming === "No") { data.category = "Nothing"; data.dish = ""; }
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending\u2026";
@@ -301,14 +301,14 @@
       const first = data.name.split(" ")[0];
       document.getElementById("thanksTitle").textContent = data.coming === "No" ? `Thanks, ${first}!` : `See you there, ${first}!`;
       document.getElementById("thanksText").textContent =
-        data.coming === "No" ? "Sorry you can't make it. Your RSVP is in." :
-        data.coming === "Maybe" ? "Your RSVP is in. Hope you can make it!" :
-        "Your RSVP is in.";
+        data.coming === "No" ? "Sorry you can't make it. We'll miss you!" :
+        data.coming === "Maybe" ? "Got it. Hope you can make it!" :
+        "Got your RSVP. See you on the 31st!";
       form.style.display = "none";
       document.getElementById("thanks").classList.add("show");
       loadPotluck();
     } catch (err) {
-      showError("Sorry, your RSVP didn't go through. Please try again.");
+      showError("That didn't go through. Try again in a moment.");
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = "Send RSVP";
@@ -353,7 +353,7 @@
           });
           section.append(ul);
         } else {
-          section.append(el("p", "empty", "Nothing yet"));
+          section.append(el("p", "empty", "No one yet"));
         }
         box.append(section);
       });
