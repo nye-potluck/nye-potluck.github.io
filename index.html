@@ -203,10 +203,12 @@
             <label class="chip"><input type="radio" name="category" value="Dessert"><span>Dessert</span></label>
             <label class="chip"><input type="radio" name="category" value="Snack"><span>Snack</span></label>
             <label class="chip"><input type="radio" name="category" value="Tea"><span>Tea</span></label>
+            <label class="chip"><input type="radio" name="category" value="Drinks"><span>Drinks</span></label>
+            <label class="chip"><input type="radio" name="category" value="Disposable utensils"><span>Disposable utensils</span></label>
             <label class="chip"><input type="radio" name="category" value="Nothing"><span>Nothing this time</span></label>
           </div>
           <div class="dish" id="dishWrap">
-            <input type="text" id="dish" name="dish" maxlength="120" placeholder="Which dish? (e.g., chole, jeera rice, gulab jamun, chai)">
+            <input type="text" id="dish" name="dish" maxlength="120" placeholder="What exactly? (e.g., chole, jeera rice, chai, mango lassi, plates and cups)">
           </div>
         </fieldset>
 
@@ -244,7 +246,7 @@
 <script>
   // Google Apps Script web app that stores RSVPs in a Google Sheet.
   const API_URL = "https://script.google.com/macros/s/AKfycbxTl6eRidwFTWAVRZFTKpeqJ8w1C6hfA9DVC7kpMGqvc38LSMB_Srv_pKbJuB6cBiKs/exec";
-  const CATEGORIES = ["Main dish", "Rice/Roti", "Dessert", "Snack", "Tea"];
+  const CATEGORIES = ["Main dish", "Rice/Roti", "Dessert", "Snack", "Tea", "Drinks", "Disposable utensils"];
 
   const form = document.getElementById("rsvp");
   const sizeInput = document.getElementById("size");
@@ -288,7 +290,7 @@
     if (!data.coming) return showError("Let us know if you can make it on the 31st.");
     if (data.coming !== "No" && !data.category) return showError("Pick what you're bringing, or \"Nothing this time\".");
     if (data.coming === "No" || !data.category) data.category = "Nothing";
-    if (data.category !== "Nothing" && !data.dish) return showError("Write down which dish you're bringing.");
+    if (data.category !== "Nothing" && !data.dish) return showError("Write down what you're bringing.");
     if (data.category === "Nothing") data.dish = "";
 
     submitBtn.disabled = true;
