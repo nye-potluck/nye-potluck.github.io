@@ -299,7 +299,7 @@
       const out = await res.json();
       if (!out.ok) throw new Error(out.error || "Something went wrong.");
       const first = data.name.split(" ")[0];
-      document.getElementById("thanksTitle").textContent = data.coming === "No" ? `Thanks, ${first}!` : `See you there, ${first}!`;
+      document.getElementById("thanksTitle").textContent = data.coming === "Yes" ? `See you there, ${first}!` : `Thanks, ${first}!`;
       document.getElementById("thanksText").textContent =
         data.coming === "No" ? "Sorry you can't make it. We'll miss you!" :
         data.coming === "Maybe" ? "Got it. Hope you can make it!" :
